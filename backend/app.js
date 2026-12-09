@@ -23,7 +23,7 @@ app.use("/api/students", studentRoutes);
 app.get('/api/student',(req,res)=>{
     res.json({message:"Student API Route"})
 });
-app.get("health", (req, res) => {
+app.get("/health", (req, res) => {
   res.status(200).json({ 
     success: true,
     message: "Backend is running" });
