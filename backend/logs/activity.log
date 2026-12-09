@@ -1,0 +1,60 @@
+{"level":"info","message":"Student logged in successfully: 6b112ea39cf9ab0389bde147","timestamp":"2026-12-07T09:32:11.933Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T09:42:58.373Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T09:42:59.307Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T09:43:00.420Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T09:43:00.626Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T10:07:11.695Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T10:07:11.978Z"}
+{"level":"info","message":"Student logged in successfully: 6b112ea39cf9ab0389bde147","timestamp":"2026-12-07T16:10:33.066Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T16:10:39.940Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T16:10:40.015Z"}
+{"level":"info","message":"Student logged in successfully: 6b112ea39cf9ab0389bde147","timestamp":"2026-12-07T16:13:56.767Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T16:14:02.303Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T16:14:02.371Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T16:29:18.879Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-07T16:29:18.938Z"}
+{"level":"error","message":"Error fetching students: Operation `students.find()` buffering timed out after 10000ms","timestamp":"2026-12-08T05:01:19.879Z"}
+{"level":"error","message":"Error fetching students: Operation `students.find()` buffering timed out after 10000ms","timestamp":"2026-12-08T05:02:49.120Z"}
+{"level":"error","message":"Error fetching students: Operation `students.find()` buffering timed out after 10000ms","timestamp":"2026-12-08T05:03:51.036Z"}
+{"level":"error","message":"Error fetching students: Operation `students.find()` buffering timed out after 10000ms","timestamp":"2026-12-08T05:04:34.914Z"}
+{"level":"info","message":"Student logged in successfully: 6b112ea39cf9ab0389bde147","timestamp":"2026-12-08T07:41:37.867Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T09:35:04.605Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T09:37:42.059Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T09:49:18.710Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T09:49:50.877Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T09:52:05.604Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T10:09:58.621Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T10:11:33.741Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T10:17:40.911Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T10:26:54.445Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T10:28:30.531Z"}
+{"level":"info","message":"Student deleted successfully: 6b17dbce1e2279a69a8e8830","timestamp":"2026-12-08T10:28:30.599Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T10:29:37.647Z"}
+{"level":"info","message":"Student deleted successfully: 6b17dc113c053df8c69cd8fe","timestamp":"2026-12-08T10:29:37.740Z"}
+{"level":"info","message":"Student logged in successfully: 6b112ea39cf9ab0389bde147","timestamp":"2026-12-08T17:02:34.686Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:02:34.812Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:02:34.881Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:02:43.092Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:02:43.156Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:03:01.757Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:03:01.829Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:03:07.002Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:03:07.127Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:03:07.941Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:03:08.026Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:03:13.494Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:03:13.569Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:04:28.453Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:04:28.508Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:05:30.150Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:05:30.248Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:16:51.882Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:16:52.185Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:16:58.191Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:16:58.535Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:17:23.111Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:17:23.315Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:17:33.458Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:17:33.657Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:17:40.336Z"}
+{"level":"info","message":"Fetched all students successfully","timestamp":"2026-12-08T17:17:40.524Z"}
