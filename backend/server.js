@@ -1,12 +1,10 @@
+import "dotenv/config";
 import dns from "dns";
-import dotenv from "dotenv";
-import app from "./app.js";
+import app, { allowedOrigins } from "./app.js";
 import connectDB from "./config/db.js";
 import socketAuth from "./middleware/socketAuth.js";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
-
-dotenv.config();
 
 dns.setDefaultResultOrder("ipv4first");
 
@@ -18,7 +16,7 @@ const httpServer = createServer(app);
 // Attach Socket.IO to HTTP server
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.CLIENT_URL,
+    origin: allowedOrigins,
     credentials: true,
   },
 });

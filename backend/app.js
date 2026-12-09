@@ -6,14 +6,14 @@ import cookieParser from "cookie-parser";
 import studentRoutes from "./route/studentRouter.js";
 import errorHandler from "./middleware/errorHandler.js";
 
-const app = express();
+export const allowedOrigins = [
+  "http://localhost:5173",
+  "https://pulse-work-ai-omega.vercel.app",
+  process.env.CLIENT_URL,
+].filter(Boolean);
 
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL,
-    credentials: true,
-  })
-);
+const app = express();
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 
 app.use(express.json());
 app.use(cookieParser());
