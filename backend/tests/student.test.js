@@ -4,15 +4,15 @@ import { connectTestDB, clearTestDB, closeTestDB } from "./setup.js";
 
 beforeAll(async () => {
   await connectTestDB();
-});
+}, 30000);
 
 beforeEach(async () => {
   await clearTestDB();
-});
+}, 30000);
 
 afterAll(async () => {
   await closeTestDB();
-});
+}, 30000);
 
 describe("Student API Testing", () => {
   // test case 1

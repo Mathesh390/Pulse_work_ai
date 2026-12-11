@@ -1,8 +1,8 @@
-import Student from '../model/Student.js';
-import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
-import logger from '../config/logger.js';
-// import { uploadToCloudinary } from '../middleware/upload.js';
+import Student from "../model/Student.js";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import logger from "../config/logger.js";
+import { uploadToCloudinary } from "../middleware/upload.js";
 
 // get all students
 export const getStudents = async (req, res) => {
@@ -19,7 +19,12 @@ export const getStudents = async (req, res) => {
 // add a new student
 export const createStudent = async (req, res) => {
   try {
-    const student = await Student.create(req.body);
+    const data = { ...req.body };
+    if (data.password) {
+      data.password = await bcrypt.hash(data.password, 10);
+    }
+
+    const student = await Student.create(data);
     res.status(201).json({
       message: "Student created successfully",
       student,
@@ -32,8 +37,8 @@ export const createStudent = async (req, res) => {
 // post - add image to student
 export const addStudent = async (req, res) => {
   try {
-    let imageUrl = '';
-    let imagePublicId = '';
+    let imageUrl = "";
+    let imagePublicId = "";
 
     if (req.file) {
       const result = await uploadToCloudinary(req.file.buffer);
@@ -81,13 +86,13 @@ export const getStudentById = async (req, res) => {
 export const updateStudent = async (req, res) => {
   try {
     const student = await Student.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
+      returnDocument: "after",
     });
     if (!student) {
       return res.status(404).json({ message: "Student not found" });
     }
 
-    return res.status(201).json(student);
+    return res.status(200).json(student);
   } catch (err) {
     return res.status(500).json({ message: err.message });
   }
@@ -102,7 +107,7 @@ export const deleteStudent = async (req, res) => {
     }
 
     logger.info(`Student deleted successfully: ${student._id}`);
-    return res.status(201).json({ message: "Student deleted successfully" });
+    return res.status(200).json({ message: "Student deleted successfully" });
   } catch (err) {
     return res.status(500).json({ message: err.message });
   }
@@ -150,10 +155,11 @@ export const loginStudent = async (req, res, next) => {
       { expiresIn: "1d" }
     );
 
+    const isProduction = process.env.NODE_ENV === "production";
     res.cookie("token", token, {
       httpOnly: true,
-      secure: "true",
-      sameSite: "none",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
       maxAge: 24 * 60 * 60 * 1000,
     });
 
