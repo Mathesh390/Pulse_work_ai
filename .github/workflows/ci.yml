@@ -1,0 +1,41 @@
+name:pulseWorkflow AI CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+  jobs:
+
+      #frontend build
+      forntend-build:
+      name: Frontend Build
+      runs-on: ubuntu-latest
+
+      defaults:
+        run:
+          working-directory: ./frontend
+
+          steps:
+              -name:Get project code 
+              uses: actions/checkout@v4
+
+              -name:Setup Node.js
+              uses:actions/setup
+
+              with:
+              node-version:22
+              catch:npm
+              catch-dependency-path:./frontend/package-lock.json
+
+              -name:Install frontend pakages
+              run:npm ci
+
+              -name:Build frontend
+              run:npm run build
+              env:
+                VITE_API_URL: https://pulse-work-ai-z4xv.onrender.com
+                VITE_SOCKET_URL: https://pulse-work-ai-z4xv.onrender.com
