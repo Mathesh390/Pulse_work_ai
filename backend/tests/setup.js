@@ -2,16 +2,12 @@ import mongoose from "mongoose";
 
 
 export const connectTestDB = async () => {
-    await mongoose.connect(
-        "mongodb://localhost:27017/studentdb"
-    );
+    const mongoURI = process.env.MONGO_URI;
+    if(!mongoURI) {
+        throw new Error("MONGO_URI is not defined in environment variables");
+    }
+    await mongoose.connect(mongoURI, {
+        serverSelectionTimeoutMS: 10000,
+    });
     console.log("Connected to test database");
-};
-
-export const clearTestDB = async () => {
-    await mongoose.connection.db.dropDatabase();
-}
-export const closeTestDB = async () => {
-    await mongoose.connection.close();
-    console.log("Disconnected from test database");
 }
