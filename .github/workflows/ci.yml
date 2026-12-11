@@ -65,3 +65,20 @@ jobs:
           JWT_SECRET: ${{ secrets.JWT_SECRET || 'ci-test-jwt-secret' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || 'ci-dummy-gemini-key' }}
         run: npm test
+
+  snyk:
+    name: Snyk Security Scan
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+    if: ${{ secrets.SNYK_TOKEN != '' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --all-projects

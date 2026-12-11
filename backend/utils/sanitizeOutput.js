@@ -1,8 +1,6 @@
-import sanitizeHtml from "sanitize-html";
+const sanitizeOutput = (text) => {
+  if (typeof text !== "string") return "";
+  return text.replace(/<[^>]*>/g, "").trim();
+};
 
-const sanitizeOutput=(text)=>{
-    
-    return sanitizeHtml(text,{allowedTags:[],allowedAttributes:{}}).trim()
-}
-
-export default sanitizeOutput
+export default sanitizeOutput;
