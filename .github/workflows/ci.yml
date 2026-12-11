@@ -40,32 +40,73 @@ jobs:
 
   # 2. Backend tests
   backend-test:
-  name: Backend Tests
-  runs-on: ubuntu-latest
+    name: Backend Tests
+    runs-on: ubuntu-latest
 
-  needs: frontend-build
+    needs: frontend-build
 
-  defaults:
-    run:
-      working-directory: backend
+    defaults:
+      run:
+        working-directory: backend
 
-  steps:
-    - name: Get project code
-      uses: actions/checkout@v4
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 22
-        cache: npm
-        cache-dependency-path: backend/package-lock.json
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
 
-    - name: Install backend packages
-      run: npm ci
+      - name: Install backend packages
+        run: npm ci
 
-    - name: Run backend tests
-      run: npm test
-      env:
-        MONGO_URI: ${{ secrets.MONGO_URI }}
-        JWT_SECRET: ${{ secrets.JWT_SECRET }}
-        NODE_ENV: test
+      - name: Run backend tests
+        run: npm test
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          NODE_ENV: test
+
+  # 3. Snyk security scan
+  snyk-security:
+    name: Snyk Security Scan
+    runs-on: ubuntu-latest
+
+    needs: backend-test
+
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Snyk
+        run: npm install -g snyk
+
+      # Install and scan frontend
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Scan frontend
+        working-directory: frontend
+        run: snyk test --severity-threshold=high
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+      # Install and scan backend
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Scan backend
+        working-directory: backend
+        run: snyk test --severity-threshold=high
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
