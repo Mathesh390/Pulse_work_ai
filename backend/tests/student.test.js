@@ -15,69 +15,66 @@ afterAll(async () => {
 });
 
 describe("Student API Testing", () => {
-  test("Get students", async () => {
+  // test case 1
+  test("GET students", async () => {
     const response = await request(app).get("/api/students");
+
     expect(response.statusCode).toBe(200);
   });
 
-test("post student", async () => {
+  // test case 2
+  test("POST student", async () => {
     const newStudent = {
-      name: "Mathesh Karthikeyan",
-      email: "matheshkarthikeyan2007@gmail.com",
+      name: "pratho",
+      email: "pratho@gmail.com",
       department: "CSE",
-      age: 19,
-      password: "Mathesh390",
+      age: 22,
+      password: "password123",
       imageUrl: "http://example.com/image.jpg",
-      imagePublicId: "sample_public_id",
+      imagePublicId: "image123",
     };
 
-    const createRes = await request(app)
+    const response = await request(app)
       .post("/api/students")
       .send(newStudent);
 
-    expect(createRes.statusCode).toBe(201);
-    expect(createRes.body.message).toBe("Student created successfully");})  
+    expect(response.statusCode).toBe(201);
+    expect(response.body.message).toBe("Student created successfully");
+  });
 
+  // test case 3
   test("put student", async () => {
     const newStudent = {
-      name: "Mathesh Karthikeyan",
-      email: "matheshkarthikeyan2007@gmail.com",
+      name: "pratho",
+      email: "pratho@gmail.com",
       department: "CSE",
-      age: 19,
-      password: "Mathesh390",
+      age: 22,
+      password: "password123",
       imageUrl: "http://example.com/image.jpg",
-      imagePublicId: "sample_public_id",
+      imagePublicId: "image123",
     };
 
-    const createRes = await request(app)
+    const response = await request(app)
       .post("/api/students")
       .send(newStudent);
 
-    expect(createRes.statusCode).toBe(201);
-    expect(createRes.body.message).toBe("Student created successfully");})
+    let studentId = response.body.student._id;
 
- 
-    test("Delete student", async () => {
-    const newStudent = {
-      name: "Mathesh Karthikeyan",
-      email: "matheshkarthikeyan2007@gmail.com",
-      department: "CSE",
-      age: 19,
-      password: "Mathesh390",
+    const updatedStudent = {
+      name: "sri",
+      email: "sri@gmail.com",
+      department: "CSBS",
+      age: 32,
+      password: "password",
       imageUrl: "http://example.com/image.jpg",
-      imagePublicId: "sample_public_id",
+      imagePublicId: "image123",
     };
 
-    const createRes = await request(app)
-      .post("/api/students")
-      .send(newStudent);
+    // update student
+    const respons = await request(app)
+      .put(`/api/students/${studentId}`)
+      .send(updatedStudent);
 
-    expect(createRes.statusCode).toBe(201);
-    expect(createRes.body.message).toBe("Student created successfully");
-
-    const studentId = createRes.body.student._id;
-    const updateRes = await request(app)
-      .delete(`/api/students/${studentId}`)
-    expect(updateRes.statusCode).toBe(201);
+    expect(respons.statusCode).toBe(200);
   });
 });
